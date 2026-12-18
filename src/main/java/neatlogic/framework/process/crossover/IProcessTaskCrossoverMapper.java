@@ -252,11 +252,11 @@ public interface IProcessTaskCrossoverMapper extends ICrossoverService {
 
     int deleteProcessTaskStepInOperationById(Long id);
 
-    int deleteProcessTaskStepInOperationByProcessTaskIdAndProcessTaskStepIdAndOperationType(
-            @Param("processTaskId") Long processTaskId,
-            @Param("processTaskStepId") Long processTaskStepId,
-            @Param("operationType") String operationType
-    );
+//    int deleteProcessTaskStepInOperationByProcessTaskIdAndProcessTaskStepIdAndOperationType(
+//            @Param("processTaskId") Long processTaskId,
+//            @Param("processTaskStepId") Long processTaskStepId,
+//            @Param("operationType") String operationType
+//    );
 
     int deleteProcessTaskStepInOperationByProcessTaskId(Long processTaskId);
 

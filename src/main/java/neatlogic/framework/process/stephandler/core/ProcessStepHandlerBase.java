@@ -914,9 +914,6 @@ public abstract class ProcessStepHandlerBase implements IProcessStepHandler {
 //        }
         IProcessTaskCrossoverMapper processTaskCrossoverMapper = CrossoverServiceFactory.getApi(IProcessTaskCrossoverMapper.class);
         processTaskCrossoverMapper.updateProcessTaskStepStatus(currentProcessTaskStepVo);
-//        if (Objects.equals(currentProcessTaskStepVo.getStatus(), ProcessTaskStepStatus.SUCCEED.getValue())) {
-//            processTaskCrossoverMapper.deleteProcessTaskStepInOperationByProcessTaskIdAndProcessTaskStepIdAndOperationType(currentProcessTaskStepVo.getProcessTaskId(), currentProcessTaskStepVo.getId(), null);
-//        }
         updateProcessTaskStatus(currentProcessTaskStepVo.getProcessTaskId());
         return 1;
     }
