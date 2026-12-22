@@ -174,9 +174,7 @@ public abstract class ProcessStepHandlerBase implements IProcessStepHandler {
             return 1;
         }
         processTaskCrossoverMapper.updateProcessTaskStatus(processTaskVo);
-//        if (Objects.equals(processTaskVo.getStatus(), ProcessTaskStatus.SUCCEED.getValue())) {
-//            processTaskCrossoverMapper.deleteProcessTaskStepInOperationByProcessTaskId(processTaskVo.getId());
-//        }
+
         //如果工单状态为“已完成”、“已取消”、“异常”时，计算工单耗时
         if (needCalculateTimeCost) {
             ProcessTaskVo processTask = processTaskCrossoverMapper.getProcessTaskById(processTaskId);
@@ -730,10 +728,6 @@ public abstract class ProcessStepHandlerBase implements IProcessStepHandler {
             currentProcessTaskStepVo.setError(ExceptionUtils.getStackTrace(e));
             updateProcessTaskStepStatus(currentProcessTaskStepVo);
         }
-        // finally {
-        // deleteProcessTaskStepInOperationByProcessTaskStepId(currentProcessTaskStepVo.getId(),
-        // ProcessTaskOperationType.HANG);
-        // }
         return 1;
     }
 
@@ -829,10 +823,6 @@ public abstract class ProcessStepHandlerBase implements IProcessStepHandler {
             // thread.setTimeoutDetector(timeoutDetector);
             doNext(thread);
         }
-        // finally {
-        // deleteProcessTaskStepInOperationByProcessTaskStepId(currentProcessTaskStepVo.getId(),
-        // ProcessTaskOperationType.HANDLE);
-        // }
         return 1;
     }
 
@@ -914,9 +904,6 @@ public abstract class ProcessStepHandlerBase implements IProcessStepHandler {
 //        }
         IProcessTaskCrossoverMapper processTaskCrossoverMapper = CrossoverServiceFactory.getApi(IProcessTaskCrossoverMapper.class);
         processTaskCrossoverMapper.updateProcessTaskStepStatus(currentProcessTaskStepVo);
-//        if (Objects.equals(currentProcessTaskStepVo.getStatus(), ProcessTaskStepStatus.SUCCEED.getValue())) {
-//            processTaskCrossoverMapper.deleteProcessTaskStepInOperationByProcessTaskIdAndProcessTaskStepIdAndOperationType(currentProcessTaskStepVo.getProcessTaskId(), currentProcessTaskStepVo.getId(), null);
-//        }
         updateProcessTaskStatus(currentProcessTaskStepVo.getProcessTaskId());
         return 1;
     }
